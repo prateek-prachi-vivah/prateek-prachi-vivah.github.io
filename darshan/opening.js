@@ -182,17 +182,12 @@ async function play() {
     const name = number === 1 ? 'entry' : 'door-' + number;
     const [preferred, hall] = await Promise.all([getArt(name), getArt('hall')]);
     if (token !== run) return;
-    const image = preferred;
-    const behind = hall || image;
-    if (image && behind) {
-      setFrame(name, image.cloneNode(), { inside: behind.cloneNode(), gate: number });
+    // Keep the next gate moving at its scheduled beat even when its artwork is late.
+    const image = preferred || hall;
+    if (image) {
+      setFrame(name, image.cloneNode(), { inside: (hall || image).cloneNode(), gate: number });
     } else {
       caption.textContent = sceneList.dataset.gateLabel + ' ' + number + ' / 7';
-      load(name).then(late => {
-        if (late && token === run && caption.textContent === sceneList.dataset.gateLabel + ' ' + number + ' / 7') {
-          setFrame(name, late.cloneNode(), {inside:(hall || late).cloneNode(), gate:number});
-        }
-      });
     }
     await wait(matchMedia('(min-width: 900px)').matches ? 1180 : number === 7 ? 935 : 680);
     if (token !== run) return;
