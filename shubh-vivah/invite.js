@@ -1,5 +1,5 @@
-import { wedding as englishWedding } from '/wedding.js?v=17';
-import { hindiWedding } from '/hindi.js?v=17';
+import { wedding as englishWedding } from '/wedding.js?v=27';
+import { hindiWedding } from '/hindi.js?v=27';
 
 const isHindi = document.documentElement.lang === 'hi';
 const wedding = isHindi ? hindiWedding : englishWedding;
@@ -130,7 +130,6 @@ tassel.addEventListener('lostpointercapture', finishPull);
 const carousel = document.querySelector('#events');
 const dots = document.querySelector('#event-dots');
 const ceremonyArtwork = isHindi ? [
-  'श्रीराम और माता सीता के तिलक और सगाई का भक्तिमय चित्र',
   'माता पूजन में दीप अर्पित करते श्रीराम और माता सीता',
   'मेहंदी की रस्म में श्रीराम और माता सीता',
   'श्रीराम और माता सीता के सान्निध्य में संगीत करते दिव्य कलाकार',
@@ -138,7 +137,6 @@ const ceremonyArtwork = isHindi ? [
   'मंडप मामेरा में श्रीराम और माता सीता के समक्ष भेंट अर्पित करते दिव्य परिचारक',
   'श्रीराम और उनकी बारात में दिव्य देवगण'
 ] : [
-  'Devotional depiction of Shri Ram and Mata Sita at Tilak and Sagai',
   'Shri Ram and Mata Sita offering a lamp at Mata Pujan',
   'Shri Ram and Mata Sita during the Mehendi ceremony',
   'Celestial musicians performing for Shri Ram and Mata Sita at Sangeet',
@@ -147,11 +145,12 @@ const ceremonyArtwork = isHindi ? [
   'Shri Ram with celestial devas in the Baraat'
 ];
 for (const [index, event] of wedding.events.entries()) {
+  const eventNumber = index + 2; // Preserve the artwork, calendar files and anchors for the remaining events.
   const card = create('article', 'event-card');
   card.style.setProperty('--accent', event.accent);
-  card.id = 'celebration-' + (index + 1);
+  card.id = 'celebration-' + eventNumber;
   const art = create('img', 'event-art');
-  art.src = '/darshan/miniature-ceremony-' + (index + 1) + '.webp';
+  art.src = '/darshan/miniature-ceremony-' + eventNumber + '.webp';
   art.alt = ceremonyArtwork[index] || event.title;
   art.width = 1536;
   art.height = 1024;
@@ -182,7 +181,7 @@ for (const [index, event] of wedding.events.entries()) {
   const actions = create('div', 'event-calendar');
   const calendar = create('a', 'jump', isHindi ? 'Google कैलेंडर' : 'Google Calendar');
   const file = create('a', 'jump', isHindi ? 'कैलेंडर फ़ाइल' : 'Calendar file');
-  const [start, end] = [['1600'],['1000','1200'],['1600','1800'],['2100','2300'],['0800','1000'],['1200','1500'],['1900']][index];
+  const [start, end] = [['1000','1200'],['1600','1800'],['2100','2300'],['0800','1000'],['1200','1500'],['1900']][index];
   const stamp = event.date.replaceAll('-', '') + 'T';
   const query = new URLSearchParams({ action: 'TEMPLATE', text: event.title, ctz: 'Asia/Kolkata',
     dates: stamp + start + '00/' + stamp + (end || start) + '00', details: event.time });
@@ -190,7 +189,7 @@ for (const [index, event] of wedding.events.entries()) {
   calendar.href = 'https://calendar.google.com/calendar/render?' + query;
   calendar.target = '_blank';
   calendar.rel = 'noopener noreferrer';
-  file.href = '/assets/calendar/' + (isHindi ? 'hi' : 'en') + '-' + (index + 1) + '.ics';
+  file.href = '/assets/calendar/' + (isHindi ? 'hi' : 'en') + '-' + eventNumber + '.ics';
   file.download = '';
   actions.append(calendar, file);
   body.append(actions);
@@ -326,9 +325,7 @@ for (const venue of wedding.venues) {
   apple.href = appleUrl.href;
   apple.target = '_blank';
   apple.rel = 'noopener noreferrer';
-  const photos = venue.googleMapsPlace
-    ? create('a', 'button secondary', isHindi ? 'गार्डन की असली फ़ोटो देखें' : 'View garden photos')
-    : create('a', 'jump', isHindi ? 'वेन्यू की फोटो गैलरी' : 'Venue photo gallery');
+  const photos = create('a', 'button secondary', isHindi ? 'गार्डन की असली फ़ोटो देखें' : 'View garden photos');
   photos.href = venue.photos;
   photos.target = '_blank';
   photos.rel = 'noopener noreferrer';
@@ -341,27 +338,21 @@ for (const venue of wedding.venues) {
     document.querySelector('#copy-status')
   ));
   controls.append(copy);
-  const isKurwai = Boolean(venue.googleMapsPlace);
   const figure = create('figure', 'venue-photo-frame');
   const photo = create('img', 'venue-gate-photo');
-  photo.src = '/shubh-vivah/photos/' + (isKurwai ? 'patel-landmark-gate.webp' : 'bhopal-venue.webp');
-  photo.alt = isKurwai
-    ? (isHindi ? 'पटेल लैंडमार्क का मुख्य द्वार' : 'The Patel Landmark main entrance')
-    : (isHindi ? 'रॉयल सेलिब्रेशन्स क्लब की इमारत और लॉन' : 'Royal Celebrations Club building and lawn');
-  photo.srcset = '/darshan/' + (isKurwai ? 'kurwai' : 'bhopal') + '-venue-mobile.webp 650w, ' +
-    photo.src + (isKurwai ? ' 1440w' : ' 1280w');
-  photo.sizes = '(max-width: 720px) 95vw, 540px';
+  photo.src = '/shubh-vivah/photos/patel-landmark-gate.webp';
+  photo.alt = isHindi ? 'पटेल लैंडमार्क का मुख्य द्वार' : 'The Patel Landmark main entrance';
+  photo.srcset = '/darshan/kurwai-venue-mobile.webp 650w, ' + photo.src + ' 1440w';
+  photo.sizes = '(max-width: 720px) 95vw, 720px';
   photo.loading = 'lazy';
   photo.decoding = 'async';
-  photo.width = isKurwai ? 1440 : 1280;
-  photo.height = isKurwai ? 989 : 720;
+  photo.width = 1440;
+  photo.height = 989;
   const caption = create('figcaption', 'venue-photo-caption');
-  caption.append(create('span', '', isKurwai
-    ? (isHindi ? 'मुख्य द्वार · कुरवाई' : 'Main entrance · Kurwai')
-    : (isHindi ? 'इमारत और लॉन · भोपाल' : 'Building and lawn · Bhopal')));
+  caption.append(create('span', '', isHindi ? 'मुख्य द्वार · कुरवाई' : 'Main entrance · Kurwai'));
   {
-    const credit = create('a', '', (isHindi ? 'चित्र: ' : 'Photo: ') + (isKurwai ? 'Mandap.com' : 'Weddingz.in'));
-    credit.href = isKurwai ? 'https://www.mandap.com/vidisha/the-patel-landmark-in-vidisha' : 'https://weddingz.in/bhopal/royal-celebrations-club-hotel-misrod/';
+    const credit = create('a', '', (isHindi ? 'चित्र: ' : 'Photo: ') + 'Mandap.com');
+    credit.href = venue.photos;
     credit.target = '_blank';
     credit.rel = 'noopener noreferrer';
     caption.append(credit);
@@ -390,4 +381,4 @@ if ('IntersectionObserver' in window && !motion.matches) {
   }
 }
 
-import('/darshan/celebrations.js?v=22');
+import('/darshan/celebrations.js?v=27');

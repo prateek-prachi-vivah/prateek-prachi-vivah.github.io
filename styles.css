@@ -303,3 +303,5 @@ html[lang="hi"] :is(.book-title,.invitation-line,.message,.event-theme,.closing,
   .map-art .map-pin { transition:translate .22s ease }
   .map-art:hover .map-pin { translate:0 -.32rem }
 }
+
+.venue-grid > :only-child { grid-column: 1 / -1; width: min(100%, 720px); justify-self: center; }

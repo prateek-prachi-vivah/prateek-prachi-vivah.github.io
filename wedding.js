@@ -4,13 +4,6 @@ export const wedding = {
   date: '2026-12-09',
   venues: [
     {
-      name: 'Royal Celebrations Club & Hotel',
-      occasion: '30 November · Godi Bharai, Tilak & Sagai',
-      address: 'Aakriti Ecocity, Salaiya, Bhopal, Madhya Pradesh',
-      coordinates: '23.1676248,77.4424323',
-      photos: 'https://www.wedmegood.com/wedding-venues/Royal-Celebrations-Club-And-Hotel-3191917'
-    },
-    {
       name: 'The Patel Landmark Garden',
       occasion: '9 December · Main Wedding & Baraat',
       address: '42FM+7M, Kurwai, Vidisha, Madhya Pradesh 464224',
@@ -21,13 +14,6 @@ export const wedding = {
     }
   ],
   events: [
-    {
-      title: 'Godi Bharai, Tilak & Sagai', date: '2026-11-30', time: '4:00 PM onwards',
-      venue: 'Royal Celebrations Club & Hotel, Bhopal', theme: 'Subtle Royal Tones',
-      attire: 'Ladies · Rajputi Attire | Gents · Jodhpuri Attire',
-      accent: '#803745',
-      message: 'Two hearts, one journey, and a beautiful tradition to begin. Join us as we celebrate the union of our families and the promise of a lifetime.'
-    },
     {
       title: 'Mata Pujan', date: '2026-12-07', time: '10:00 AM – 12:00 PM',
       theme: 'Blessings of Maa Durga', attire: 'Sunset Hues',
