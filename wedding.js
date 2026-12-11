@@ -18,39 +18,39 @@ export const wedding = {
       title: 'Mata Pujan', date: '2026-12-07', time: '10:00 AM – 12:00 PM',
       theme: 'Blessings of Maa Durga', attire: 'Sunset Hues',
       colors: [['Red','#a82943'],['Pink','#e68b94'],['Orange','#d47c40']], accent: '#a24738',
-      message: "With the blessings of Maa Durga, we cordially invite you to join us as we seek blessings for happiness, love and an auspicious beginning to the couple's married life."
+      message: "A moment of prayer and blessings for happiness, love and the couple's married life."
     },
     {
       title: 'Mehendi', date: '2026-12-08', time: '4:00 PM – 6:00 PM',
       theme: 'Peacock-inspired celebration', attire: 'Peacock Shades Only',
       colors: [['Peacock Green','#356a53'],['Teal','#2c7979'],['Blue','#335c8d'],['Gold','#bd9651']], accent: '#235f5b',
-      message: "Let's gather, celebrate and paint the beginning of a new chapter with love, laughter and mehendi!"
+      message: "A celebration of love, laughter and mehendi at the start of a new chapter."
     },
     {
       title: 'Mahila Sangeet', date: '2026-12-08', time: '9:00 PM – 11:00 PM',
       theme: 'Starry Dark Night', attire: 'Dark Shades with Bling',
       colors: [['Navy Blue','#253554'],['Black','#211c29'],['Deep Purple','#694571']], accent: '#393354',
       note: 'Music, dance and family performances.',
-      message: "Let's dance, laugh and make beautiful memories under the Starry Dark Night. Join us for an enchanting evening of music, dance and celebration."
+      message: "An evening of music, dance and celebration under the Starry Dark Night."
     },
     {
       title: 'Haldi Ceremony', date: '2026-12-09', time: '8:00 AM – 10:00 AM',
       theme: 'Traditional Haldi with floral decorations', attire: 'Pastel Shades',
       colors: [['Soft Pink','#e9acb8'],['Lavender','#c6aad4'],['Yellow','#eed282'],['Mint Green','#b6d1ad'],['Pastel Blue','#b3cee3']], accent: '#8a5b24',
-      message: "Let's come together to shower the couple with love, laughter and a pinch of haldi!"
+      message: "The haldi ceremony brought together love, laughter and blessings for the couple."
     },
     {
       title: 'Mandap Mamera Ceremony', date: '2026-12-09', time: '12:00 PM – 3:00 PM',
       theme: 'Traditional Rajput family ceremony', attire: 'Lotus Shades',
       colors: [['Pink','#d897a6'],['Cream','#eddcc0'],['Sage Green','#9ca983']], accent: '#80546b',
-      message: 'The maternal family of the groom will be showering their blessings upon the groom and his family. Join us for this cherished tradition filled with love, grace and heartfelt blessings.'
+      message: 'A cherished Rajput family tradition honouring the groom and his maternal family.'
     },
     {
       title: 'Baraat', date: '2026-12-09', time: '7:00 PM onwards',
       venue: 'The Patel Landmark Garden, Kurwai, Madhya Pradesh', theme: 'Traditional Royal Rajput Baraat',
       attire: 'Royal Rajput Attire | Ladies · Rajputi Poshak | Gents · Jodhpuri',
       accent: '#6c2037',
-      message: "Let's come together to welcome the groom with love, joy and royal grandeur as he begins his new journey."
+      message: "The royal Rajput baraat marked the beginning of Prateek and Prachi's new journey."
     }
   ]
 };

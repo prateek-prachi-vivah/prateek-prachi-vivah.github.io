@@ -1,5 +1,5 @@
-import { wedding as englishWedding } from '/wedding.js?v=28';
-import { hindiWedding } from '/hindi.js?v=28';
+import { wedding as englishWedding } from '/wedding.js?v=29';
+import { hindiWedding } from '/hindi.js?v=29';
 
 const isHindi = document.documentElement.lang === 'hi';
 const wedding = isHindi ? hindiWedding : englishWedding;
@@ -365,4 +365,4 @@ if ('IntersectionObserver' in window && !motion.matches) {
   }
 }
 
-import('/darshan/celebrations.js?v=28');
+import('/darshan/celebrations.js?v=29');
