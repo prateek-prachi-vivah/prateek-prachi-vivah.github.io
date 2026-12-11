@@ -720,3 +720,20 @@ main .jump, footer .jump, .map-controls .copy-address { min-height: 44px; align-
     color: transparent;
   }
 }
+
+/* Post-wedding keepsake status */
+.post-wedding-note {
+  display: inline-block;
+  max-width: 100%;
+  margin: .35rem auto .7rem;
+  padding: .42rem .9rem;
+  border: 1px solid #bb9159;
+  border-radius: 999px;
+  background: linear-gradient(125deg,#fff7e6,#ead2a8,#fff8e8);
+  color: #5a2638;
+  box-shadow: 0 5px 15px #49203528;
+  font-weight: 700;
+  font-size: clamp(.86rem,2.7vw,1rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

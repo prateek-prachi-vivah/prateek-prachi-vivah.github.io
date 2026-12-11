@@ -1,11 +1,11 @@
-import { wedding as englishWedding } from '/wedding.js?v=27';
-import { hindiWedding } from '/hindi.js?v=27';
+import { wedding as englishWedding } from '/wedding.js?v=28';
+import { hindiWedding } from '/hindi.js?v=28';
 
 const isHindi = document.documentElement.lang === 'hi';
 const wedding = isHindi ? hindiWedding : englishWedding;
 const locale = isHindi ? 'hi-IN' : 'en-GB';
 const text = isHindi ? {
-  weddingDay: 'शुभ विवाह', units: ['दिन', 'घंटे', 'मिनट', 'सेकंड'],
+  weddingDay: 'विवाह सम्पन्न', units: ['दिन', 'घंटे', 'मिनट', 'सेकंड'],
   revealed: 'विवाह की तारीख दिख रही है', dress: 'पहनावा',
   showEvent: name => name + ' देखें',
   mapPin: name => 'Google Maps पर ' + name + ' का पिन देखें',
@@ -13,7 +13,7 @@ const text = isHindi ? {
  copyAddress: 'पता कॉपी करें',
   addressCopied: name => name + ' का पता कॉपी हो गया।',
 } : {
-  weddingDay: 'Wedding Day', units: ['days', 'hrs', 'min', 'sec'],
+  weddingDay: 'Married', units: ['days', 'hrs', 'min', 'sec'],
   revealed: 'Wedding date revealed', dress: 'Dress Code',
   showEvent: name => 'Show ' + name,
   mapPin: name => 'View the ' + name + ' pin on Google Maps',
@@ -87,10 +87,9 @@ function revealDate() {
   paperWindow.setAttribute('aria-hidden', 'false');
   tassel.setAttribute('aria-expanded', 'true');
   tassel.setAttribute('aria-label', text.revealed);
-  document.querySelector('#save-title').textContent = isHindi ? 'मुख्य विवाह की तारीख' : 'Main wedding date';
+  document.querySelector('#save-title').textContent = isHindi ? 'हमारी यादगार तारीख' : 'Our wedding day';
   document.querySelector('#date-hint').hidden = true;
   document.querySelector('#date-extras').hidden = false;
-  countdownTimer = setInterval(updateCountdown, 1000);
   updateCountdown();
   document.dispatchEvent(new Event('invitation-date-revealed'));
 }
@@ -178,21 +177,6 @@ for (const [index, event] of wedding.events.entries()) {
   if (event.note) body.append(create('p', 'event-note', event.note));
   const frame = create('div', 'event-art-frame');
   frame.append(art);
-  const actions = create('div', 'event-calendar');
-  const calendar = create('a', 'jump', isHindi ? 'Google कैलेंडर' : 'Google Calendar');
-  const file = create('a', 'jump', isHindi ? 'कैलेंडर फ़ाइल' : 'Calendar file');
-  const [start, end] = [['1000','1200'],['1600','1800'],['2100','2300'],['0800','1000'],['1200','1500'],['1900']][index];
-  const stamp = event.date.replaceAll('-', '') + 'T';
-  const query = new URLSearchParams({ action: 'TEMPLATE', text: event.title, ctz: 'Asia/Kolkata',
-    dates: stamp + start + '00/' + stamp + (end || start) + '00', details: event.time });
-  if (event.venue) query.set('location', event.venue);
-  calendar.href = 'https://calendar.google.com/calendar/render?' + query;
-  calendar.target = '_blank';
-  calendar.rel = 'noopener noreferrer';
-  file.href = '/assets/calendar/' + (isHindi ? 'hi' : 'en') + '-' + eventNumber + '.ics';
-  file.download = '';
-  actions.append(calendar, file);
-  body.append(actions);
   card.append(frame, body);
   carousel.append(card);
   const dot = create('button', 'dot');
@@ -381,4 +365,4 @@ if ('IntersectionObserver' in window && !motion.matches) {
   }
 }
 
-import('/darshan/celebrations.js?v=27');
+import('/darshan/celebrations.js?v=28');
